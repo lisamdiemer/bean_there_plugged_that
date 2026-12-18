@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean There, Plugged That</title>
+<style>
+  :root {
+    --bg: #f6ede1;
+    --bg-deep: #efe1cf;
+    --card: #fffaf3;
+    --ink: #3b2a20;
+    --muted: #7a6455;
+    --line: #ead9c4;
+    --espresso: #4a2f22;
+    --mocha: #6b4330;
+    --coffee: #8a5a3b;
+    --latte: #c89b72;
+    --foam: #fffaf3;
+    --leaf: #6f8a4f;
+    --yes: #4e6b3a;
+    --yes-bg: #e6ecd9;
+    --no: #a24a3a;
+    --no-bg: #f6e0d8;
+    --shadow: 0 2px 4px rgba(74, 47, 34, 0.06), 0 10px 28px rgba(74, 47, 34, 0.10);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg transform='translate(24 30) rotate(30) scale(1)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(92 18) rotate(-40) scale(0.8)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(140 62) rotate(70) scale(1)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(60 84) rotate(-10) scale(0.9)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(116 124) rotate(20) scale(1)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(22 132) rotate(80) scale(0.8)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(150 150) rotate(-60) scale(0.7)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(84 150) rotate(45) scale(0.6)'%3E%3Cellipse rx='9' ry='13' fill='rgb(138,90,59)' fill-opacity='0.12'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(246,237,225,0.9)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 160px 160px, var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--espresso);
+    color: var(--foam);
+    border-radius: 32px;
+    padding: 28px 24px 0;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; left: -80px; bottom: -120px;
+    width: 300px; height: 240px; border-radius: 50%;
+    background: var(--mocha); opacity: 0.55;
+  }
+  .hero-text { flex: 1 1 260px; position: relative; padding-bottom: 24px; }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 7.5vw, 2.8rem);
+    line-height: 1.05; font-weight: 700; letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .tagline { margin: 0; color: #ead6c1; font-size: 1.02rem; max-width: 28ch; }
+  .hero-art { flex: 0 1 270px; margin-left: auto; position: relative; }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  .steam { animation: steam 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+  .steam.s2 { animation-delay: 0.6s; }
+  .steam.s3 { animation-delay: 1.2s; }
+  @keyframes steam {
+    0%   { opacity: 0;    transform: translateY(6px) scaleY(0.9); }
+    40%  { opacity: 0.7; }
+    100% { opacity: 0;    transform: translateY(-10px) scaleY(1.05); }
+  }
+
+  /* ---------- Filters ---------- */
+  .filters {
+    background: var(--card);
+    border-radius: 26px;
+    padding: 18px 18px 6px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .group { margin-bottom: 14px; }
+  .group h2 {
+    font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--coffee); margin: 0 0 10px;
+  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  button.toggle {
+    font: inherit; font-size: 1rem; font-weight: 700;
+    min-height: 46px; padding: 10px 20px 10px 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 999px;
+    border: 1.5px solid var(--latte);
+    background: var(--bg);
+    color: var(--espresso);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toggle .icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--foam); color: var(--coffee);
+    border: 1px solid var(--line);
+    flex: none;
+  }
+  .toggle .icon svg { width: 16px; height: 16px; }
+  @media (hover: hover) {
+    button.toggle:hover { border-color: var(--coffee); background: var(--bg-deep); }
+    button.toggle[aria-pressed="true"]:hover { background: #5b3a2a; }
+  }
+  button.toggle:active { transform: scale(0.95); }
+  button.toggle[aria-pressed="true"] {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: var(--foam);
+    box-shadow: 0 5px 14px rgba(74, 47, 34, 0.3);
+  }
+  button.toggle[aria-pressed="true"] .icon { background: var(--latte); color: var(--espresso); border-color: var(--latte); }
+  button.toggle[aria-pressed="true"]::after { content: "✓"; color: var(--latte); margin-left: -2px; }
+  button:focus-visible { outline: 3px solid var(--latte); outline-offset: 3px; }
+
+  /* ---------- Count + list ---------- */
+  .count {
+    font-family: var(--serif);
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--espresso);
+    margin: 28px 4px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .count::before {
+    content: ""; width: 34px; height: 34px; flex: none;
+    border-radius: 50%; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M18 8c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7M30 8c-2 3 2 4 0 7' stroke='rgb(200,155,114)' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z' fill='rgb(255,250,243)' stroke='rgb(74,47,34)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M34 21h3a5 5 0 0 1 0 10h-3' fill='none' stroke='rgb(74,47,34)' stroke-width='2.5'/%3E%3Cpath d='M11.5 19.5h21v3h-21z' fill='rgb(138,90,59)'/%3E%3Cpath d='M6 41h32' stroke='rgb(74,47,34)' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 24px no-repeat;
+    box-shadow: var(--shadow);
+  }
+  ul.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  @media (min-width: 640px) { ul.list { grid-template-columns: 1fr 1fr; } }
+
+  .cafe {
+    --band: #d8b48e;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 0 0 18px;
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cafe:nth-child(3n+2) { --band: #c48a5c; }
+  .cafe:nth-child(3n+3) { --band: #9c6b4c; }
+  @media (hover: hover) {
+    .cafe:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgba(74,47,34,0.08), 0 16px 34px rgba(74,47,34,0.14); }
+  }
+  .cafe-band {
+    height: 62px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 160 160'%3E%3Cg transform='translate(24 30) rotate(30) scale(1)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(92 18) rotate(-40) scale(0.8)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(140 62) rotate(70) scale(1)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(60 84) rotate(-10) scale(0.9)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(116 124) rotate(20) scale(1)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(22 132) rotate(80) scale(0.8)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(150 150) rotate(-60) scale(0.7)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(84 150) rotate(45) scale(0.6)'%3E%3Cellipse rx='9' ry='13' fill='rgb(255,250,243)' fill-opacity='0.28'/%3E%3Cpath d='M0 -11 C-5 -4 5 4 0 11' fill='none' stroke='rgba(74,47,34,0.18)' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 120px 120px, var(--band);
+  }
+  .cafe-badge {
+    position: absolute; top: 32px; left: 16px;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--foam) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M18 8c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7M30 8c-2 3 2 4 0 7' stroke='rgb(200,155,114)' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z' fill='rgb(255,250,243)' stroke='rgb(74,47,34)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M34 21h3a5 5 0 0 1 0 10h-3' fill='none' stroke='rgb(74,47,34)' stroke-width='2.5'/%3E%3Cpath d='M11.5 19.5h21v3h-21z' fill='rgb(138,90,59)'/%3E%3Cpath d='M6 41h32' stroke='rgb(74,47,34)' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 36px no-repeat;
+    border: 3px solid var(--foam);
+    box-shadow: 0 4px 12px rgba(74, 47, 34, 0.18);
+  }
+  .cafe-head { display: flex; flex-direction: column; gap: 2px; padding: 36px 18px 0; }
+  .cafe-name {
+    font-family: var(--serif);
+    font-size: 1.35rem; font-weight: 700; line-height: 1.2;
+    color: var(--espresso); margin: 0;
+  }
+  .cafe-area { color: var(--muted); font-size: 0.9rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0 18px; font-size: 0.9rem; }
+  .facts > span {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+    color: var(--muted);
+  }
+  .yes, .no { font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+  .yes { color: var(--yes); background: var(--yes-bg); }
+  .no { color: var(--no); background: var(--no-bg); }
+
+  .empty {
+    padding: 28px 20px; text-align: center; color: var(--muted);
+    background: var(--card); border: 1.5px dashed var(--latte); border-radius: 24px;
+  }
+  .empty::before {
+    content: ""; display: block; margin: 0 auto 10px;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M18 8c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7M30 8c-2 3 2 4 0 7' stroke='rgb(200,155,114)' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z' fill='rgb(255,250,243)' stroke='rgb(74,47,34)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M34 21h3a5 5 0 0 1 0 10h-3' fill='none' stroke='rgb(74,47,34)' stroke-width='2.5'/%3E%3Cpath d='M11.5 19.5h21v3h-21z' fill='rgb(138,90,59)'/%3E%3Cpath d='M6 41h32' stroke='rgb(74,47,34)' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 42px no-repeat;
+  }
+
+  @media (max-width: 420px) {
+    main { padding: 14px 12px 40px; }
+    .hero { padding: 24px 18px 0; border-radius: 26px; }
+    .hero-text { padding-bottom: 4px; }
+    .hero-art { flex-basis: 200px; margin-right: -8px; }
+    button.toggle { padding: 8px 16px 8px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steam { animation: none; opacity: 0.5; }
+    button.toggle, .cafe { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Bean There, Plugged That</h1>
+      <p class="tagline">Find a café in Taipei to work from for a few hours.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 260 235" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="bean" viewBox="-10 -14 20 28">
+            <ellipse rx="9" ry="13" fill="#6b4330"/>
+            <path d="M0 -11 C-5 -4 5 4 0 11" fill="none" stroke="#3b2418" stroke-width="2" stroke-linecap="round"/>
+          </symbol>
+          <symbol id="bean-light" viewBox="-10 -14 20 28">
+            <ellipse rx="9" ry="13" fill="#c89b72"/>
+            <path d="M0 -11 C-5 -4 5 4 0 11" fill="none" stroke="#8a5a3b" stroke-width="2" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+        <!-- soft blob -->
+        <path d="M40 70 C70 15 175 5 225 45 C265 80 258 150 228 192 C195 238 88 235 48 200 C12 168 12 112 40 70Z" fill="#6b4330" opacity="0.6"/>
+        <!-- leaves -->
+        <g transform="translate(178 58) rotate(-38)">
+          <path d="M0 0 C16 -20 46 -20 62 0 C46 20 16 20 0 0Z" fill="#6f8a4f"/>
+          <path d="M4 0 H58" stroke="#4f6b3a" stroke-width="2"/>
+        </g>
+        <g transform="translate(196 80) rotate(8)">
+          <path d="M0 0 C14 -16 38 -16 52 0 C38 16 14 16 0 0Z" fill="#5c7740"/>
+          <path d="M4 0 H48" stroke="#455d32" stroke-width="2"/>
+        </g>
+        <!-- steam -->
+        <path class="steam" d="M104 78 c-9 -10 9 -16 0 -30" stroke="#fff4e6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path class="steam s2" d="M125 72 c-9 -10 9 -16 0 -30" stroke="#fff4e6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path class="steam s3" d="M146 78 c-9 -10 9 -16 0 -30" stroke="#fff4e6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- saucer -->
+        <ellipse cx="125" cy="184" rx="94" ry="21" fill="#e9d3b8"/>
+        <ellipse cx="125" cy="180" rx="66" ry="12" fill="#d9bc98"/>
+        <!-- cup -->
+        <path d="M184 112 q34 -2 32 25 q-2 25 -36 25" stroke="#fffaf3" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M60 100 Q62 172 105 180 L145 180 Q188 172 190 100 Z" fill="#fffaf3"/>
+        <path d="M178 104 Q176 166 140 178 L145 180 Q188 172 190 100 Z" fill="#efe1cf"/>
+        <ellipse cx="125" cy="100" rx="65" ry="16" fill="#6b4330"/>
+        <ellipse cx="125" cy="100" rx="58" ry="12.5" fill="#c89b72"/>
+        <path d="M125 111 C109 102 109 92 117 91 C121 90 125 94 125 97 C125 94 129 90 133 91 C141 92 141 102 125 111Z" fill="#fff4e6"/>
+        <!-- plug cord -->
+        <path d="M44 192 C22 200 20 220 42 222 C62 224 66 212 84 220" stroke="#c89b72" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="82" y="211" width="24" height="18" rx="5" fill="#c89b72"/>
+        <rect x="106" y="214" width="12" height="4" rx="2" fill="#e9d3b8"/>
+        <rect x="106" y="222" width="12" height="4" rx="2" fill="#e9d3b8"/>
+        <!-- beans -->
+        <g transform="translate(34 64) rotate(-25)"><use href="#bean-light" x="-10" y="-14" width="20" height="28"/></g>
+        <g transform="translate(22 120) rotate(60) scale(0.8)"><use href="#bean-light" x="-10" y="-14" width="20" height="28"/></g>
+        <g transform="translate(236 150) rotate(30)"><use href="#bean" x="-10" y="-14" width="20" height="28"/></g>
+        <g transform="translate(222 208) rotate(-50) scale(0.9)"><use href="#bean" x="-10" y="-14" width="20" height="28"/></g>
+        <g transform="translate(246 190) rotate(80) scale(0.75)"><use href="#bean-light" x="-10" y="-14" width="20" height="28"/></g>
+      </svg>
+    </div>
+  </header>
+
+  <div class="filters">
+  <section class="group" aria-labelledby="area-label">
+    <h2 id="area-label">Area</h2>
+    <div class="buttons" id="area-buttons"></div>
+  </section>
+
+  <section class="group" aria-labelledby="must-label">
+    <h2 id="must-label">Must haves</h2>
+    <div class="buttons" id="must-buttons"></div>
+  </section>
+  </div>
+
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty" hidden>No cafés match these buttons.</div>
+</main>
+
+<script>
+  // Sample data, exactly as provided.
+  const CSV = `name,area,wifi,outlets,wifi_code,outlet_seats,noise,time_limit,price_nt
+Café Lumen,near NTU,yes,yes,on menu,most tables,quiet,none,120
+Slow Bean,near NTU,yes,no,ask staff,none,medium,3h,150
+Owl Hours,near NTU,yes,yes,on menu,wall seats only,quiet,none,140
+Corner Drip,near NTU,yes,yes,ask staff,most tables,loud,90min,90
+Tiny Kettle,near NTU,no,no,no wifi,none,quiet,none,80
+Paper Cup,near NCCU,yes,yes,on menu,most tables,quiet,2h,100
+Study Hall Café,near NCCU,yes,yes,ask staff,wall seats only,quiet,3h,120
+Hillside Brew,near NCCU,yes,no,on menu,none,medium,none,110
+Harbor Beans,near NCCU,no,yes,no wifi,most tables,medium,none,100
+Late Lamp,near NCCU,yes,yes,on menu,wall seats only,medium,none,130
+Cloud Nine Coffee,Da'an,yes,yes,on menu,most tables,medium,none,180
+Little Leaf,Da'an,no,yes,no wifi,wall seats only,quiet,none,130
+Moon Roast,Da'an,yes,no,ask staff,none,medium,none,160
+Green Window,Da'an,yes,yes,ask staff,most tables,quiet,2h,170
+Brick & Brew,Da'an,yes,yes,on menu,wall seats only,loud,2h,110`;
+
+  function parseCSV(text) {
+    const lines = text.trim().split("\n");
+    const headers = lines[0].split(",");
+    return lines.slice(1).map(line => {
+      const values = line.split(",");
+      const row = {};
+      headers.forEach((h, i) => { row[h] = values[i].trim(); });
+      return row;
+    });
+  }
+
+  const cafes = parseCSV(CSV);
+
+  // Area buttons: label shown -> value in the data. Only one can be on.
+  const AREAS = [
+    { label: "NTU", value: "near NTU", icon: "pin" },
+    { label: "NCCU", value: "near NCCU", icon: "pin" },
+    { label: "Da'an", value: "Da'an", icon: "pin" }
+  ];
+  // Must haves: label shown -> column that must be "yes".
+  const MUSTS = [
+    { label: "Wifi", column: "wifi", icon: "wifi" },
+    { label: "Outlets", column: "outlets", icon: "plug" }
+  ];
+
+  // Small decorative icons for the buttons (no text).
+  const ICONS = {
+    pin: '<path d="M12 21.5s7-6.3 7-11.5a7 7 0 0 0-14 0c0 5.2 7 11.5 7 11.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/>',
+    wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M6 12.6a9 9 0 0 1 12 0M9.4 16.1a4.2 4.2 0 0 1 5.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.7" fill="currentColor"/>',
+    plug: '<path d="M9 2.5v5M15 2.5v5M12 17v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6 7.5h12V11a6 6 0 0 1-12 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>'
+  };
+
+  const state = { area: null, musts: new Set() };
+
+  function makeToggle(label, icon, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "toggle";
+    const ic = document.createElement("span");
+    ic.className = "icon";
+    ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[icon] + '</svg>';
+    b.append(ic, label);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  const areaBox = document.getElementById("area-buttons");
+  const areaButtons = AREAS.map(a => {
+    const b = makeToggle(a.label, a.icon, () => {
+      state.area = (state.area === a.value) ? null : a.value;
+      render();
+    });
+    b.dataset.value = a.value;
+    areaBox.appendChild(b);
+    return b;
+  });
+
+  const mustBox = document.getElementById("must-buttons");
+  const mustButtons = MUSTS.map(m => {
+    const b = makeToggle(m.label, m.icon, () => {
+      if (state.musts.has(m.column)) state.musts.delete(m.column);
+      else state.musts.add(m.column);
+      render();
+    });
+    b.dataset.column = m.column;
+    mustBox.appendChild(b);
+    return b;
+  });
+
+  function matches(cafe) {
+    if (state.area && cafe.area !== state.area) return false;
+    for (const col of state.musts) {
+      if (cafe[col] !== "yes") return false;
+    }
+    return true;
+  }
+
+  function yesNo(value) {
+    const span = document.createElement("span");
+    span.className = value === "yes" ? "yes" : "no";
+    span.textContent = value;
+    return span;
+  }
+
+  function fact(label, valueNode) {
+    const span = document.createElement("span");
+    span.append(label + ": ");
+    span.append(valueNode);
+    return span;
+  }
+
+  function cafeCard(cafe) {
+    const li = document.createElement("li");
+    li.className = "cafe";
+
+    // Decorative top band with beans and a cup badge.
+    const band = document.createElement("div");
+    band.className = "cafe-band";
+    band.setAttribute("aria-hidden", "true");
+    const badge = document.createElement("div");
+    badge.className = "cafe-badge";
+    badge.setAttribute("aria-hidden", "true");
+
+    const head = document.createElement("div");
+    head.className = "cafe-head";
+    const name = document.createElement("h3");
+    name.className = "cafe-name";
+    name.textContent = cafe.name;
+    const area = document.createElement("span");
+    area.className = "cafe-area";
+    area.textContent = cafe.area;
+    head.append(name, area);
+
+    const facts = document.createElement("div");
+    facts.className = "facts";
+    facts.append(
+      fact("Wifi", yesNo(cafe.wifi)),
+      fact("Outlets", yesNo(cafe.outlets)),
+      fact("Outlet seats", document.createTextNode(cafe.outlet_seats))
+    );
+
+    li.append(band, badge, head, facts);
+    return li;
+  }
+
+  function render() {
+    areaButtons.forEach(b => b.setAttribute("aria-pressed", String(state.area === b.dataset.value)));
+    mustButtons.forEach(b => b.setAttribute("aria-pressed", String(state.musts.has(b.dataset.column))));
+
+    const shown = cafes.filter(matches);
+    const list = document.getElementById("list");
+    list.replaceChildren(...shown.map(c => cafeCard(c)));
+
+    document.getElementById("count").textContent =
+      shown.length + (shown.length === 1 ? " café" : " cafés");
+    document.getElementById("empty").hidden = shown.length > 0;
+  }
+
+  render();
+</script>
+</body>
+</html>
